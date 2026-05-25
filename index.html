@@ -5,26 +5,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/index.css">
-    <title>Document</title>
+    <title>Vizione</title>
 </head>
 
 <body>
-    <h1 id="frase">Ola mundo</h1>
+    <h1 id="frase">Cadastre e Escolha seus Temas</h1>
     <div class="container">
         <div class="left">
             <div class="right">
-                <img class="logo" src="img/Logo.jpg" alt="">
+                <img class="logo" src="img/Logo.jpg" alt="Logo">
                 <div class="cadastro">
                     <h2>Faça seu cadastro</h2>
-                    <input type="text" placeholder="Digite seu nome">
-                    <input type="email" placeholder="Digite seu email">
-                    <input type="password" placeholder="Digite sua senha">
-                    <button>Cadastrar</button>
+                    <label>
+                        Nome do usuário
+                        <input id="nome" type="text" placeholder="Digite seu nome">
+                    </label>
+                    <label>
+                        ID do pedido Shopee
+                        <input id="pedido" type="text" placeholder="Digite o ID do pedido">
+                    </label>
+                    <label>
+                        Escolha o kit de imagens
+                        <select id="kit">
+                            <option value="">Selecione um kit</option>
+                            <option value="3">Kit 3 imagens</option>
+                            <option value="6">Kit 6 imagens</option>
+                            <option value="12">Kit 12 imagens</option>
+                            options value="24">Kit 24 imagens</option>
+                        </select>
+                    </label>
+                    <button id="btnCadastrar" type="button">Cadastrar</button>
+                    <p class="mensagem" id="mensagem"></p>
                 </div>
-
-
             </div>
         </div>
+        <div class="right-panel">
+            <div class="galeria hidden" id="galeria">
+                <h2>Selecione até <span id="limite">0</span> imagens</h2>
+                <p id="contador">0 selecionadas</p>
+                <div class="imagens" id="imagens"></div>
+                <button id="enviar" type="button" disabled>Confirmar seleção</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
 </body>
 
 </html>
