@@ -8,9 +8,8 @@ body {
 
 .container {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 24px;
-    max-width: 1160px;
+    grid-template-columns: 1fr;
+    max-width: 660px;
     margin: 36px auto;
     padding: 24px;
 }
@@ -67,12 +66,14 @@ body {
     font-size: 1rem;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
 }
 
 .cadastro input:focus,
 .cadastro select:focus {
     border-color: #4f46e5;
     box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    
 }
 
 .cadastro button,
@@ -110,65 +111,44 @@ body {
 .hidden {
     display: none;
 }
-
 .galeria {
-    display: flex;
-    flex-direction: column;
-}
-
-.galeria p {
-    color: #cbd5e1;
-    margin: 0 0 12px;
-}
-
-.imagens {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 16px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .imagem-item {
-    position: relative;
-    min-height: 130px;
-    border-radius: 18px;
-    background: linear-gradient(180deg, rgba(47, 128, 237, 0.1), rgba(15, 23, 42, 0.95));
-    border: 1px solid rgba(148, 163, 184, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #e2e8f0;
+    background: rgba(15, 23, 42, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 12px;
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.imagem-item span {
-    font-size: 1.3rem;
-    font-weight: 700;
+    text-align: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .imagem-item:hover {
+    border-color: #38bdf8;
     transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.6);
 }
 
+.imagem-item img {
+    width: 100%;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+.imagem-item p {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
 .imagem-item.selected {
     border-color: #38bdf8;
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.95));
-}
-
-@media (max-width: 900px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
-
-    .imagens {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .imagens {
-        grid-template-columns: 1fr;
-    }
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.4);
 }
