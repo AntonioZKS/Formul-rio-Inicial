@@ -1,6 +1,7 @@
 let params = new URLSearchParams(window.location.search)
 let nome = params.get("nome")
 let kit = Number(params.get("kit"))
+let pedido = params.get("pedido")
 
 document.getElementById("saudacao").textContent = "Olá, " + nome + "!"
 document.getElementById("instrucao").textContent = "Escolha " + kit + " artes do nosso catálogo."
@@ -37,7 +38,7 @@ document.getElementById("btnConfirmar").addEventListener("click", function() {
         return
     }
 
-    let mensagem = "Olá! Sou " + nome + " e escolhi as seguintes artes:%0A%0A"
+  let mensagem = "Olá! Sou " + nome + "%0APedido Shopee: " + pedido + "%0A%0AArtes escolhidas:%0A%0A"
     
     selecionadas.forEach(function(arte, index) {
         mensagem += (index + 1) + ". " + arte + "%0A"

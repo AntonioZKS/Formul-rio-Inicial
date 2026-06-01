@@ -12,7 +12,7 @@ document.getElementById('btnCadastrar').addEventListener('click', function() {
     } else if (kit === '') {
          mensagem.textContent= 'Escolha um kit, por favor.';
     } else {
-       window.location.href = "catalogo.html?nome=" + nome + "&kit=" + kit
+       window.location.href = "catalogo.html?nome=" + nome + "&kit=" + kit + "&pedido=" + pedido
     }
   
 });
